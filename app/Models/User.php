@@ -22,6 +22,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'headline',
+        'company',
+        'image_url',
     ];
 
     /**
@@ -45,5 +48,11 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // relation 
+
+    public function posts():HasMany{
+        return $this->hasmany(post::class);
     }
 }
